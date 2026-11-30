@@ -4,8 +4,10 @@
 import csv
 import os
 
-# 데이터 파일 경로 (이 파이썬 파일과 같은 폴더의 data.txt)
-DATA_FILE = os.path.join(os.path.dirname(__file__), "data.txt")
+# 데이터 파일 경로 (이 파이썬 파일과 같은 폴더의 data.txt) (수정)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+DATA_FILE = os.path.join(DATA_DIR, "data.txt")
 
 # 입력 가능한 내역 종류
 TYPES = ("수입", "지출")
@@ -112,6 +114,15 @@ class DataManager:
         except (OSError, csv.Error) as e:
             print("불러오기 오류:", e)
         return False
+
+
+
+
+
+
+
+
+
 
 
 # 테스트 코드

@@ -1,3 +1,12 @@
+class FilteredData:
+    # 월별 필터를 거친 내역을 StatisticsManager에 전달하는 클래스
+
+    def __init__(self, records):
+        self._records = records
+
+    def get_records(self):
+        return self._records
+
 class StatisticsManager:
 
     def __init__(self, data_manager):
@@ -155,7 +164,7 @@ class StatisticsManager:
             overspent_amount = 0
 
         # 모든 통계 결과를 딕셔너리로 반환
-        statistics = {
+        return {
             "total_income": total_income,
             "total_expense": total_expense,
             "remaining_amount": remaining_amount,
@@ -167,4 +176,3 @@ class StatisticsManager:
             "pie_data": pie_data
         }
 
-        return statistics
